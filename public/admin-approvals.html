@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event Approvals · Admin · QRvent</title>
+  <meta name="description" content="QRvent — web-based event management and QR code attendance.">
+  <meta name="theme-color" content="#0C1527">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Shared styles for every page — edit assets/css/styles.css -->
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <!-- Tailwind utility classes (p-6, mt-4, grid…) + QRvent colours from tw-config.js -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tw-config.js"></script>
+  <!-- Page transitions, ticket printing, scanner feedback — edit assets/css/moments.css -->
+  <link rel="stylesheet" href="assets/css/moments.css">
+  <script>try{if(sessionStorage.getItem('qrvent.pt')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pt-enter');setTimeout(function(){document.documentElement.classList.remove('pt-enter')},1500)}}catch(e){}</script>
+</head>
+<body class="min-h-screen">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] btn-primary">Skip to content</a>
+  <!-- Sidebar -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col border-r border-line bg-ink-800 transition-transform duration-300 lg:translate-x-0" aria-label="Admin navigation">
+    <div class="flex h-16 items-center justify-between border-b border-line px-5 md:h-[72px]">
+      <a href="admin-dashboard.html" class="flex items-center gap-2.5" aria-label="QRvent Admin home">
+        <img src="assets/img/logo-mark.svg" alt="" class="h-8 w-8">
+        <span class="text-[26px] font-bold leading-none tracking-tight"><span class="text-brand">QR</span>vent</span>
+      </a>
+      <button type="button" class="grid h-9 w-9 place-items-center rounded-lg text-txt-muted hover:text-txt lg:hidden" data-sidebar-close aria-label="Close menu"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="px-5 pt-5"><span class="badge-brand"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg> Admin</span></div>
+    <nav class="mt-4 flex-1 space-y-1 overflow-y-auto px-3"><a href="admin-dashboard.html" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] font-medium transition text-txt-sub hover:bg-ink-700 hover:text-txt"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
+<a href="admin-approvals.html" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] font-medium transition bg-brand text-white" aria-current="page"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Event Approvals</a>
+<a href="admin-events.html" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] font-medium transition text-txt-sub hover:bg-ink-700 hover:text-txt"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Manage Events</a>
+<a href="admin-organizers.html" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] font-medium transition text-txt-sub hover:bg-ink-700 hover:text-txt"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Organizers</a>
+<a href="admin-registrations.html" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] font-medium transition text-txt-sub hover:bg-ink-700 hover:text-txt"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>Registrations</a>
+<a href="admin-analytics.html" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] font-medium transition text-txt-sub hover:bg-ink-700 hover:text-txt"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>Analytics</a>
+<a href="admin-settings.html" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] font-medium transition text-txt-sub hover:bg-ink-700 hover:text-txt"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</a></nav>
+    <div class="border-t border-line p-4">
+      <div class="flex items-center gap-3">
+        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-soft text-sm font-bold text-brand" data-user-initials>AD</span>
+        <div class="min-w-0"><p class="truncate text-sm font-semibold" data-user-name>Admin</p><p class="truncate text-xs text-txt-muted">Platform administrator</p></div>
+      </div>
+      <a href="admin-login.html" class="btn-ghost btn-sm mt-4 w-full" data-logout><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg> Logout</a>
+    </div>
+  </aside>
+  <div id="sidebar-backdrop" class="fixed inset-0 z-40 hidden bg-black/60 lg:hidden" aria-hidden="true"></div>
+
+  <div class="flex min-h-screen flex-col lg:pl-64">
+    <header class="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-line bg-ink-800/95 px-4 backdrop-blur sm:px-6 md:h-[72px] lg:px-8">
+      <button type="button" class="grid h-10 w-10 place-items-center rounded-lg border border-line-strong lg:hidden" data-sidebar-open aria-controls="sidebar" aria-expanded="false" aria-label="Open menu"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <p class="min-w-0 truncate text-sm text-txt-muted"><span class="hidden sm:inline">Admin / </span><span class="font-semibold text-txt">Event Approvals</span></p>
+      <div class="ml-auto flex items-center gap-2">
+        <a href="index.html" class="btn-ghost btn-sm hidden sm:inline-flex">View site</a>
+        <button type="button" class="relative grid h-10 w-10 place-items-center rounded-lg border border-line-strong text-txt-sub hover:text-txt" aria-label="Notifications (3 new)" data-toast-msg="You're all caught up — 3 notifications marked as read.">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-brand px-1 text-[11px] font-bold text-white">3</span>
+        </button>
+        <span class="grid h-10 w-10 place-items-center rounded-full bg-brand-soft text-sm font-bold text-brand" title="Admin" data-user-initials>AD</span>
+      </div>
+    </header>
+
+    <main id="main" class="flex-1 px-4 py-6 sm:px-6 md:py-8 lg:px-8">
+      <div class="mx-auto max-w-6xl">
+        <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-anim="page-head">
+          <div>
+            <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Event Approvals</h1>
+            <p class="mt-1.5 text-txt-muted">Review new events before they become visible to the public.</p>
+          </div>
+          <div class="flex flex-wrap gap-2"></div>
+        </div>
+<div class="mb-5 flex gap-2 overflow-x-auto"><button type="button" class="chip bg-brand border-brand text-white" data-toast-msg="">Pending (5)</button><button type="button" class="chip" data-toast-msg="Approved events are listed in Manage Events.">Approved (18)</button><button type="button" class="chip" data-toast-msg="Rejected events are listed in Manage Events.">Rejected (1)</button></div><div class="space-y-4"><article class="card flex flex-col gap-4 p-4 sm:flex-row sm:items-center" data-decision-item data-anim="reveal">
+            <div class="event-img teal h-32 w-full shrink-0 rounded-xl sm:h-24 sm:w-40" aria-hidden="true"></div>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2"><h2 class="font-semibold">AI & Technology Summit</h2><span class="badge-warn" data-status-badge>Pending</span></div>
+              <p class="mt-1 text-sm text-txt-muted">12 Dec 2026 · 300 seats · by <span class="text-txt-sub">Sara Ahmed</span> (HKU AI Club)</p>
+              <p class="mt-1 text-xs text-txt-faint">Submitted 2 hours ago</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <a href="admin-event-review.html" class="btn-ghost btn-sm"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg> Review</a>
+              <div class="flex gap-2" data-decision-actions><button type="button" class="btn btn-sm bg-ok-bg text-ok hover:brightness-125" data-decide="approve" data-name="AI & Technology Summit">Approve</button><button type="button" class="btn btn-sm bg-bad-bg text-bad hover:brightness-125" data-decide="reject" data-name="AI & Technology Summit">Reject</button></div>
+            </div>
+          </article><article class="card flex flex-col gap-4 p-4 sm:flex-row sm:items-center" data-decision-item data-anim="reveal">
+            <div class="event-img purple h-32 w-full shrink-0 rounded-xl sm:h-24 sm:w-40" aria-hidden="true"></div>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2"><h2 class="font-semibold">Mobile Development Bootcamp</h2><span class="badge-warn" data-status-badge>Pending</span></div>
+              <p class="mt-1 text-sm text-txt-muted">09 Jan 2027 · 50 seats · by <span class="text-txt-sub">Omar Khaled</span> (DevHub)</p>
+              <p class="mt-1 text-xs text-txt-faint">Submitted 5 hours ago</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <a href="admin-event-review.html" class="btn-ghost btn-sm"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg> Review</a>
+              <div class="flex gap-2" data-decision-actions><button type="button" class="btn btn-sm bg-ok-bg text-ok hover:brightness-125" data-decide="approve" data-name="Mobile Development Bootcamp">Approve</button><button type="button" class="btn btn-sm bg-bad-bg text-bad hover:brightness-125" data-decide="reject" data-name="Mobile Development Bootcamp">Reject</button></div>
+            </div>
+          </article><article class="card flex flex-col gap-4 p-4 sm:flex-row sm:items-center" data-decision-item data-anim="reveal">
+            <div class="event-img orange h-32 w-full shrink-0 rounded-xl sm:h-24 sm:w-40" aria-hidden="true"></div>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2"><h2 class="font-semibold">Cybersecurity Workshop</h2><span class="badge-warn" data-status-badge>Pending</span></div>
+              <p class="mt-1 text-sm text-txt-muted">18 Dec 2026 · 60 seats · by <span class="text-txt-sub">Lana Shami</span> (SecureLab)</p>
+              <p class="mt-1 text-xs text-txt-faint">Submitted Yesterday</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <a href="admin-event-review.html" class="btn-ghost btn-sm"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg> Review</a>
+              <div class="flex gap-2" data-decision-actions><button type="button" class="btn btn-sm bg-ok-bg text-ok hover:brightness-125" data-decide="approve" data-name="Cybersecurity Workshop">Approve</button><button type="button" class="btn btn-sm bg-bad-bg text-bad hover:brightness-125" data-decide="reject" data-name="Cybersecurity Workshop">Reject</button></div>
+            </div>
+          </article><article class="card flex flex-col gap-4 p-4 sm:flex-row sm:items-center" data-decision-item data-anim="reveal">
+            <div class="event-img  h-32 w-full shrink-0 rounded-xl sm:h-24 sm:w-40" aria-hidden="true"></div>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2"><h2 class="font-semibold">Engineering Career Seminar</h2><span class="badge-warn" data-status-badge>Pending</span></div>
+              <p class="mt-1 text-sm text-txt-muted">15 Jan 2027 · 250 seats · by <span class="text-txt-sub">Ahmad Nasser</span> (HKU Career Center)</p>
+              <p class="mt-1 text-xs text-txt-faint">Submitted Yesterday</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <a href="admin-event-review.html" class="btn-ghost btn-sm"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg> Review</a>
+              <div class="flex gap-2" data-decision-actions><button type="button" class="btn btn-sm bg-ok-bg text-ok hover:brightness-125" data-decide="approve" data-name="Engineering Career Seminar">Approve</button><button type="button" class="btn btn-sm bg-bad-bg text-bad hover:brightness-125" data-decide="reject" data-name="Engineering Career Seminar">Reject</button></div>
+            </div>
+          </article><article class="card flex flex-col gap-4 p-4 sm:flex-row sm:items-center" data-decision-item data-anim="reveal">
+            <div class="event-img purple h-32 w-full shrink-0 rounded-xl sm:h-24 sm:w-40" aria-hidden="true"></div>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2"><h2 class="font-semibold">Programming Course EXP</h2><span class="badge-warn" data-status-badge>Pending</span></div>
+              <p class="mt-1 text-sm text-txt-muted">05 Dec 2026 · 80 seats · by <span class="text-txt-sub">Sidra Alobeid</span> (HKU Design Club)</p>
+              <p class="mt-1 text-xs text-txt-faint">Submitted 2 days ago</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <a href="admin-event-review.html" class="btn-ghost btn-sm"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg> Review</a>
+              <div class="flex gap-2" data-decision-actions><button type="button" class="btn btn-sm bg-ok-bg text-ok hover:brightness-125" data-decide="approve" data-name="Programming Course EXP">Approve</button><button type="button" class="btn btn-sm bg-bad-bg text-bad hover:brightness-125" data-decide="reject" data-name="Programming Course EXP">Reject</button></div>
+            </div>
+          </article></div>
+      </div>
+    </main>
+  </div>
+  <div id="toasts" class="pointer-events-none fixed bottom-4 right-4 z-[70] flex w-[min(92vw,360px)] flex-col gap-2" aria-live="polite"></div>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/pages.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/moments.js"></script>
+</body>
+</html>

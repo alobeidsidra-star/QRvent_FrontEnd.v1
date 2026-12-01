@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event Details for Review · Admin · QRvent</title>
+  <meta name="description" content="QRvent — web-based event management and QR code attendance.">
+  <meta name="theme-color" content="#0C1527">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Shared styles for every page — edit assets/css/styles.css -->
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <!-- Tailwind utility classes (p-6, mt-4, grid…) + QRvent colours from tw-config.js -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tw-config.js"></script>
+  <!-- Page transitions, ticket printing, scanner feedback — edit assets/css/moments.css -->
+  <link rel="stylesheet" href="assets/css/moments.css">
+  <script>try{if(sessionStorage.getItem('qrvent.pt')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pt-enter');setTimeout(function(){document.documentElement.classList.remove('pt-enter')},1500)}}catch(e){}</script>
+</head>
+<body class="min-h-screen">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] btn-primary">Skip to content</a>
+  <!-- Sidebar -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col border-r border-line bg-ink-800 transition-transform duration-300 lg:translate-x-0" aria-label="Admin navigation">
+    <div class="flex h-16 items-center justify-between border-b border-line px-5 md:h-[72px]">
+      <a href="admin-dashboard.html" class="flex items-center gap-2.5" aria-label="QRvent Admin home">
+        <img src="assets/img/logo-mark.svg" alt="" class="h-8 w-8">
+        <span class="text-[26px] font-bold leading-none tracking-tight"><span class="text-brand">QR</span>vent</span>
+      </a>
+      <button type="button" class="grid h-9 w-9 place-items-center rounded-lg text-txt-muted hover:text-txt lg:hidden" data-sidebar-close aria-label="Close menu"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="px-5 pt-5"><span class="badge-brand"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg> Admin</span></div>
+    <nav class="mt-4 flex-1 space-y-1 overflow-y-auto px-3"><a href="admin-dashboard.html" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] font-medium transition text-txt-sub hover:bg-ink-700 hover:text-txt"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
+<a href="admin-approvals.html" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] font-medium transition bg-brand text-white" aria-current="page"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Event Approvals</a>
+<a href="admin-events.html" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] font-medium transition text-txt-sub hover:bg-ink-700 hover:text-txt"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Manage Events</a>
+<a href="admin-organizers.html" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] font-medium transition text-txt-sub hover:bg-ink-700 hover:text-txt"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Organizers</a>
+<a href="admin-registrations.html" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] font-medium transition text-txt-sub hover:bg-ink-700 hover:text-txt"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>Registrations</a>
+<a href="admin-analytics.html" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] font-medium transition text-txt-sub hover:bg-ink-700 hover:text-txt"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>Analytics</a>
+<a href="admin-settings.html" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] font-medium transition text-txt-sub hover:bg-ink-700 hover:text-txt"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</a></nav>
+    <div class="border-t border-line p-4">
+      <div class="flex items-center gap-3">
+        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-soft text-sm font-bold text-brand" data-user-initials>AD</span>
+        <div class="min-w-0"><p class="truncate text-sm font-semibold" data-user-name>Admin</p><p class="truncate text-xs text-txt-muted">Platform administrator</p></div>
+      </div>
+      <a href="admin-login.html" class="btn-ghost btn-sm mt-4 w-full" data-logout><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg> Logout</a>
+    </div>
+  </aside>
+  <div id="sidebar-backdrop" class="fixed inset-0 z-40 hidden bg-black/60 lg:hidden" aria-hidden="true"></div>
+
+  <div class="flex min-h-screen flex-col lg:pl-64">
+    <header class="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-line bg-ink-800/95 px-4 backdrop-blur sm:px-6 md:h-[72px] lg:px-8">
+      <button type="button" class="grid h-10 w-10 place-items-center rounded-lg border border-line-strong lg:hidden" data-sidebar-open aria-controls="sidebar" aria-expanded="false" aria-label="Open menu"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <p class="min-w-0 truncate text-sm text-txt-muted"><span class="hidden sm:inline">Admin / </span><span class="font-semibold text-txt">Event Approvals</span></p>
+      <div class="ml-auto flex items-center gap-2">
+        <a href="index.html" class="btn-ghost btn-sm hidden sm:inline-flex">View site</a>
+        <button type="button" class="relative grid h-10 w-10 place-items-center rounded-lg border border-line-strong text-txt-sub hover:text-txt" aria-label="Notifications (3 new)" data-toast-msg="You're all caught up — 3 notifications marked as read.">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-brand px-1 text-[11px] font-bold text-white">3</span>
+        </button>
+        <span class="grid h-10 w-10 place-items-center rounded-full bg-brand-soft text-sm font-bold text-brand" title="Admin" data-user-initials>AD</span>
+      </div>
+    </header>
+
+    <main id="main" class="flex-1 px-4 py-6 sm:px-6 md:py-8 lg:px-8">
+      <div class="mx-auto max-w-6xl">
+        <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-anim="page-head">
+          <div>
+            <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Event Details for Review</h1>
+            <p class="mt-1.5 text-txt-muted">Check the details, then approve or reject.</p>
+          </div>
+          <div class="flex flex-wrap gap-2"></div>
+        </div>
+<a href="admin-approvals.html" class="mb-5 inline-flex items-center gap-2 text-sm text-txt-muted hover:text-txt"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Back to approvals</a>
+        <div class="grid items-start gap-6 xl:grid-cols-3">
+          <section class="card min-w-0 overflow-hidden xl:col-span-2" data-anim="reveal">
+            <div class="event-img teal aspect-[16/7]" aria-hidden="true"></div>
+            <div class="p-5 sm:p-6">
+              <div class="flex flex-wrap gap-2"><span class="badge-blue">Conference</span><span class="badge-purple">On-site</span><span class="badge-warn" data-status-badge>Pending</span></div>
+              <h2 class="mt-3 text-2xl font-bold">AI &amp; Technology Summit</h2>
+              <dl class="mt-5 grid gap-4 sm:grid-cols-2">
+                <div class="flex gap-3"><span class="text-txt-muted"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><div><dt class="text-xs text-txt-muted">Date</dt><dd class="font-medium">Saturday, 12 December 2026</dd></div></div><div class="flex gap-3"><span class="text-txt-muted"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><dt class="text-xs text-txt-muted">Time</dt><dd class="font-medium">9:30 AM – 5:00 PM</dd></div></div><div class="flex gap-3"><span class="text-txt-muted"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><dt class="text-xs text-txt-muted">Location</dt><dd class="font-medium">Gaziantep, HKU Conference Center</dd></div></div><div class="flex gap-3"><span class="text-txt-muted"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><div><dt class="text-xs text-txt-muted">Capacity</dt><dd class="font-medium">300 seats · max 5 per booking</dd></div></div><div class="flex gap-3"><span class="text-txt-muted"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg></span><div><dt class="text-xs text-txt-muted">Registration deadline</dt><dd class="font-medium">10 December 2026</dd></div></div><div class="flex gap-3"><span class="text-txt-muted"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><div><dt class="text-xs text-txt-muted">Submitted</dt><dd class="font-medium">Today, 10:14 AM</dd></div></div>
+              </dl>
+              <h3 class="mt-6 font-semibold">Description</h3>
+              <p class="mt-2 leading-relaxed text-txt-muted">A full-day summit on applied AI with talks from industry speakers, a student project showcase and hands-on sessions on machine learning tools. Lunch and certificates are included for checked-in attendees.</p>
+            </div>
+          </section>
+          <div class="min-w-0 space-y-6">
+            <section class="card min-w-0 p-5 sm:p-6 " data-anim="reveal"><div class="mb-4 flex items-center justify-between gap-3"><h2 class="text-lg font-bold">Organizer</h2></div><div class="flex items-center gap-3"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ink-500 text-xs font-bold text-txt-sub" aria-hidden="true" data-no-csv>SA</span><span><span class="block font-medium">Sara Ahmed</span><span class="block text-xs text-txt-muted"> sara@example.com</span></span></div>
+              <dl class="mt-4 space-y-2 text-sm"><div class="flex justify-between"><dt class="text-txt-muted">Organization</dt><dd>HKU AI Club</dd></div>
+              <div class="flex justify-between"><dt class="text-txt-muted">Past events</dt><dd>3 (all approved)</dd></div>
+              <div class="flex justify-between"><dt class="text-txt-muted">Account</dt><dd><span class="badge-ok" data-status-badge>Verified</span></dd></div></dl></section>
+            <section class="card min-w-0 p-5 sm:p-6 " data-anim="reveal"><div class="mb-4 flex items-center justify-between gap-3"><h2 class="text-lg font-bold">Review checklist</h2></div><label class="flex items-start gap-3 py-2 text-sm text-txt-sub"><input type="checkbox" class="mt-0.5 h-4 w-4 rounded border-line-strong bg-ink-600 text-brand focus:ring-brand" checked> Title and description are clear</label><label class="flex items-start gap-3 py-2 text-sm text-txt-sub"><input type="checkbox" class="mt-0.5 h-4 w-4 rounded border-line-strong bg-ink-600 text-brand focus:ring-brand" checked> Date, time and location are complete</label><label class="flex items-start gap-3 py-2 text-sm text-txt-sub"><input type="checkbox" class="mt-0.5 h-4 w-4 rounded border-line-strong bg-ink-600 text-brand focus:ring-brand" checked> Capacity is realistic for the venue</label><label class="flex items-start gap-3 py-2 text-sm text-txt-sub"><input type="checkbox" class="mt-0.5 h-4 w-4 rounded border-line-strong bg-ink-600 text-brand focus:ring-brand"> Banner image is appropriate</label><label class="flex items-start gap-3 py-2 text-sm text-txt-sub"><input type="checkbox" class="mt-0.5 h-4 w-4 rounded border-line-strong bg-ink-600 text-brand focus:ring-brand" checked> Organizer account is verified</label></section>
+            <form class="card p-5 sm:p-6" data-review-form data-anim="reveal" novalidate>
+              <label class="label" for="note">Note to organizer</label>
+              <textarea id="note" class="input h-auto min-h-24 py-3" rows="3" placeholder="Required when rejecting — explain what to change."></textarea>
+              <div class="mt-4 grid grid-cols-2 gap-2">
+                <button type="button" class="btn border border-bad-solid text-bad hover:bg-bad-bg" data-review="reject">Reject</button>
+                <button type="button" class="btn bg-ok-solid text-ink-900 hover:brightness-110" data-review="approve">Approve</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div id="toasts" class="pointer-events-none fixed bottom-4 right-4 z-[70] flex w-[min(92vw,360px)] flex-col gap-2" aria-live="polite"></div>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/pages.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/moments.js"></script>
+</body>
+</html>

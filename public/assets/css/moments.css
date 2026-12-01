@@ -1,0 +1,67 @@
+/* =============================================================================
+   QRvent — "MOMENTS": animations for the key moments of the app (every page)
+     1. Page transitions — orange + dark curtain between pages
+     2. Booking confirmed — the ticket "prints" out of a slot, QR fills in, confetti
+     3. Scanner — green flash + drawn check / amber shake / red pulse
+   Motion code: assets/js/moments.js
+   ============================================================================= */
+
+/* ---------------------------------------------------------------- 1 · page curtain */
+/* covers the page before the first paint when we arrive through a transition */
+html.pt-enter body::after {
+  content: ''; position: fixed; inset: 0; z-index: 200; background: var(--ink-900);
+}
+.pt-curtain { position: fixed; inset: 0; z-index: 210; pointer-events: none; visibility: hidden; }
+.pt-curtain.is-on { visibility: visible; pointer-events: all; }
+.pt-curtain .pt-layer { position: absolute; inset: 0; transform: translateY(100%); }
+.pt-curtain .pt-orange { background: var(--brand); }
+.pt-curtain .pt-dark { background: var(--ink-900); display: grid; place-items: center; }
+.pt-curtain .pt-mark { width: 56px; height: 56px; opacity: 0; transform: scale(.8); transition: opacity .3s, transform .3s; }
+.pt-curtain.show-mark .pt-mark { opacity: 1; transform: scale(1); }
+
+/* ---------------------------------------------------------------- 2 · ticket printer */
+.printer { position: relative; z-index: 2; height: 22px; margin: 2rem -10px 0; border-radius: 14px;
+  background: linear-gradient(180deg, #2A3650, #17223B); box-shadow: 0 10px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08); }
+.printer::after { /* the glowing slot */
+  content: ''; position: absolute; left: 14px; right: 14px; top: 50%; height: 4px; margin-top: -2px; border-radius: 4px;
+  background: #05080F; box-shadow: 0 0 0 1px rgba(255,106,26,.35), 0 0 14px rgba(255,106,26,.45);
+}
+.printer .led { position: absolute; right: 22px; top: -9px; width: 7px; height: 7px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 8px #22C55E; }
+.print-window { position: relative; margin-top: -11px; padding: 0 2px 30px; }
+.print-window.is-printing { overflow: hidden; }
+.qr-cover { position: absolute; inset: 0; display: grid; pointer-events: none; }
+.qr-cover i { background: #fff; box-shadow: 0 0 0 1px #fff; }
+
+.confetti { position: fixed; left: 0; top: 0; z-index: 150; pointer-events: none; border-radius: 22%; }
+.confetti.white { background: #E8ECF3; }
+.confetti.orange { background: var(--brand); }
+.confetti.navy { background: #17223B; box-shadow: inset 0 0 0 2px #2A3650; }
+.confetti.green { background: #22C55E; }
+
+/* ---------------------------------------------------------------- 3 · scanner feedback */
+.scan-flash { position: absolute; inset: 0; z-index: 5; pointer-events: none; border-radius: inherit; opacity: 0; }
+.scan-flash.valid { background: radial-gradient(circle at 50% 50%, rgba(34,197,94,.55), rgba(34,197,94,.15) 60%, transparent); box-shadow: inset 0 0 0 4px #22C55E; }
+.scan-flash.duplicate { background: radial-gradient(circle at 50% 50%, rgba(245,158,11,.45), transparent 70%); box-shadow: inset 0 0 0 4px #F59E0B; }
+.scan-flash.invalid { background: radial-gradient(circle at 50% 50%, rgba(239,68,68,.5), transparent 70%); box-shadow: inset 0 0 0 4px #EF4444; }
+.scan-flash.go { animation: flash 0.9s ease-out; }
+@keyframes flash { 0% { opacity: 0; } 12% { opacity: 1; } 100% { opacity: 0; } }
+
+/* the icon's line draws itself */
+.draw-path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw .45s .12s cubic-bezier(.65,0,.35,1) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.scan-pop { animation: pop .45s cubic-bezier(.34,1.56,.64,1); }
+@keyframes pop { 0% { transform: scale(.4); } 100% { transform: scale(1); } }
+.scan-shake { animation: shake .5s ease-in-out; }
+@keyframes shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-10px); } 40% { transform: translateX(9px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(4px); } }
+.scan-pulse { position: relative; }
+.scan-pulse::after { content: ''; position: absolute; inset: -2px; border-radius: inherit; border: 2px solid #EF4444; animation: pulse 0.9s ease-out 2; pointer-events: none; }
+@keyframes pulse { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.08); } }
+.count-bump { display: inline-block; animation: bump .5s cubic-bezier(.34,1.56,.64,1); color: var(--ok); }
+@keyframes bump { 0% { transform: scale(1.6); } 100% { transform: scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html.pt-enter body::after { display: none; }
+  .scan-flash.go, .scan-pop, .scan-shake, .scan-pulse::after, .count-bump { animation: none; }
+  .draw-path { animation: none; stroke-dashoffset: 0; }
+}
+@media print { .printer, .pt-curtain, .confetti { display: none !important; } .print-window { padding: 0; margin: 0; } }

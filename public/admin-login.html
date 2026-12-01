@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin login · QRvent</title>
+  <meta name="description" content="QRvent — web-based event management and QR code attendance.">
+  <meta name="theme-color" content="#0C1527">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Shared styles for every page — edit assets/css/styles.css -->
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/auth.css">
+  <!-- Tailwind utility classes (p-6, mt-4, grid…) + QRvent colours from tw-config.js -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tw-config.js"></script>
+  <!-- Page transitions, ticket printing, scanner feedback — edit assets/css/moments.css -->
+  <link rel="stylesheet" href="assets/css/moments.css">
+  <script>try{if(sessionStorage.getItem('qrvent.pt')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pt-enter');setTimeout(function(){document.documentElement.classList.remove('pt-enter')},1500)}}catch(e){}</script>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div class="cursor-dot" aria-hidden="true"></div><div class="cursor-ring" aria-hidden="true"></div>
+  <main id="main" class="auth-main no-header">
+    <section class="auth-visual" aria-hidden="false">
+      <div class="grid-bg" aria-hidden="true"></div>
+      <div class="glow" style="width:520px;height:520px;left:-180px;top:-200px;background:rgba(255,106,26,.30)"></div>
+      <div class="glow" style="width:560px;height:560px;right:-220px;bottom:-260px;background:rgba(59,91,219,.32)"></div>
+      <div class="glow" id="auth-glow" style="width:360px;height:360px;left:-180px;top:-180px;background:rgba(255,106,26,.14)"></div>
+      <div class="relative z-[2]">
+        <div class="mb-8" data-auth-in><a href="index.html" class="flex items-center gap-2.5 shrink-0" aria-label="QRvent home">
+        <img src="assets/img/logo-mark.svg" alt="" class="h-8 w-8 md:h-9 md:w-9">
+        <span class="text-[26px] md:text-[30px] font-bold tracking-tight leading-none"><span class="text-brand">QR</span>vent</span>
+      </a></div>
+        <span class="eyebrow" data-auth-in><span class="dot"></span>Restricted area</span>
+        <h1 class="auth-title" aria-label="Admin portal">
+          <span class="split-line" data-split-auth>Admin</span>
+          <span class="split-line" data-split-auth>portal<span class="accent">.</span></span>
+        </h1>
+        <p class="auth-copy" data-auth-in>Approve events, manage organizers and watch every check-in across the platform.</p>
+      </div>
+        <div class="auth-stage" aria-hidden="true">
+          <div id="shards"></div>
+          <div class="phone3d" id="auth-phone">
+            <div class="phone-body"><div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="scan-view">
+                <div class="scan-frame"><div data-qr="QRV-EXAMPLE-ADMIN" style="width:100%;height:100%"></div></div>
+                <div class="scan-line" id="auth-scan-line"></div>
+                <div class="scan-ok">
+                  <span class="chk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  <span><b class="block text-[12px] text-ok">Access granted</b><span class="text-[10px] text-txt-sub">Admin · Example</span></span>
+                </div>
+              </div>
+              <div class="phone-shine"></div>
+            </div></div>
+          </div>
+        </div>
+      <div class="auth-points"><span class="auth-point" data-auth-in><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Event approvals</span><span class="auth-point" data-auth-in><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Organizers</span><span class="auth-point" data-auth-in><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>Live analytics</span></div>
+    </section>
+    <div class="auth-side">
+      <section class="auth-card" data-auth-card>
+        <div class="flex items-center justify-between gap-3" data-field>
+          <span class="grid h-12 w-12 place-items-center rounded-2xl bg-brand-soft text-brand"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <span class="restricted"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20z"/><path d="M12 10v4M12 18h.01"/></svg> Restricted</span>
+        </div>
+        <h2 class="auth-h mt-6" data-field>Admin sign in</h2>
+        <p class="mt-2 text-sm text-txt-muted" data-field>Manage events, approvals and organizers.</p>
+        <form class="mt-7 space-y-5" data-api-form="admin-login" novalidate>
+        <div data-field>
+          <label class="label" for="email">Admin email</label>
+          <div class="f-wrap"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input class="input" id="email" name="email" type="email" autocomplete="username" placeholder="admin@qrvent.app" required></div>
+        </div>
+        <div data-field>
+          <label class="label" for="password">Password</label>
+          <div class="f-wrap"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input class="input pr-16" id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required><button type="button" class="peek" data-toggle-password="password">Show</button></div>
+        </div>
+        <p class="hidden rounded-xl border border-bad-solid/50 bg-bad-bg/40 px-3 py-2.5 text-sm text-bad" role="alert" data-form-error></p>
+        <div data-field><button type="submit" class="btn-primary auth-submit magnetic" data-magnetic-strength="0.12">Sign in <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        <p class="auth-note" data-field>Sign-in attempts are logged. <span class="font-semibold text-txt">Demo:</span> an email containing “admin”, e.g. admin@qrvent.app, with any password.</p>
+        <p class="text-center text-sm text-txt-muted" data-field><a href="index.html" class="hover:text-txt">← Back to QRvent</a></p>
+        </form>
+      </section>
+    </div>
+  </main>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/pages.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/moments.js"></script>
+</body>
+</html>

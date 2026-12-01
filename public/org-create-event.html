@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create New Event · Organizer · QRvent</title>
+  <meta name="description" content="QRvent — web-based event management and QR code attendance.">
+  <meta name="theme-color" content="#0C1527">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Shared styles for every page — edit assets/css/styles.css -->
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <!-- Tailwind utility classes (p-6, mt-4, grid…) + QRvent colours from tw-config.js -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tw-config.js"></script>
+  <!-- Page transitions, ticket printing, scanner feedback — edit assets/css/moments.css -->
+  <link rel="stylesheet" href="assets/css/moments.css">
+  <script>try{if(sessionStorage.getItem('qrvent.pt')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pt-enter');setTimeout(function(){document.documentElement.classList.remove('pt-enter')},1500)}}catch(e){}</script>
+</head>
+<body class="min-h-screen">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] btn-primary">Skip to content</a>
+  <!-- Sidebar -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col border-r border-line bg-ink-800 transition-transform duration-300 lg:translate-x-0" aria-label="Organizer navigation">
+    <div class="flex h-16 items-center justify-between border-b border-line px-5 md:h-[72px]">
+      <a href="org-dashboard.html" class="flex items-center gap-2.5" aria-label="QRvent Organizer home">
+        <img src="assets/img/logo-mark.svg" alt="" class="h-8 w-8">
+        <span class="text-[26px] font-bold leading-none tracking-tight"><span class="text-brand">QR</span>vent</span>
+      </a>
+      <button type="button" class="grid h-9 w-9 place-items-center rounded-lg text-txt-muted hover:text-txt lg:hidden" data-sidebar-close aria-label="Close menu"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="px-5 pt-5"><span class="badge-brand"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Organizer</span></div>
+    <nav class="mt-4 flex-1 space-y-1 overflow-y-auto px-3"><a href="org-dashboard.html" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] font-medium transition text-txt-sub hover:bg-ink-700 hover:text-txt"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
+<a href="org-events.html" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] font-medium transition text-txt-sub hover:bg-ink-700 hover:text-txt"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>My Events</a>
+<a href="org-create-event.html" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] font-medium transition bg-brand text-white" aria-current="page"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Create Event</a>
+<a href="org-registrations.html" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] font-medium transition text-txt-sub hover:bg-ink-700 hover:text-txt"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Registrations</a>
+<a href="org-assistants.html" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] font-medium transition text-txt-sub hover:bg-ink-700 hover:text-txt"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Assistants</a>
+<a href="org-scanner.html" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] font-medium transition text-txt-sub hover:bg-ink-700 hover:text-txt"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg>Scanner</a>
+<a href="org-reports.html" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] font-medium transition text-txt-sub hover:bg-ink-700 hover:text-txt"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>Reports</a></nav>
+    <div class="border-t border-line p-4">
+      <div class="flex items-center gap-3">
+        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-soft text-sm font-bold text-brand" data-user-initials>SA</span>
+        <div class="min-w-0"><p class="truncate text-sm font-semibold" data-user-name>Sidra Alobeid</p><p class="truncate text-xs text-txt-muted">Organizer · HKU Design Club</p></div>
+      </div>
+      <a href="login.html" class="btn-ghost btn-sm mt-4 w-full" data-logout><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg> Logout</a>
+    </div>
+  </aside>
+  <div id="sidebar-backdrop" class="fixed inset-0 z-40 hidden bg-black/60 lg:hidden" aria-hidden="true"></div>
+
+  <div class="flex min-h-screen flex-col lg:pl-64">
+    <header class="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-line bg-ink-800/95 px-4 backdrop-blur sm:px-6 md:h-[72px] lg:px-8">
+      <button type="button" class="grid h-10 w-10 place-items-center rounded-lg border border-line-strong lg:hidden" data-sidebar-open aria-controls="sidebar" aria-expanded="false" aria-label="Open menu"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <p class="min-w-0 truncate text-sm text-txt-muted"><span class="hidden sm:inline">Organizer / </span><span class="font-semibold text-txt">Create Event</span></p>
+      <div class="ml-auto flex items-center gap-2">
+        <a href="index.html" class="btn-ghost btn-sm hidden sm:inline-flex">View site</a>
+        <button type="button" class="relative grid h-10 w-10 place-items-center rounded-lg border border-line-strong text-txt-sub hover:text-txt" aria-label="Notifications (2 new)" data-toast-msg="You're all caught up — 2 notifications marked as read.">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-brand px-1 text-[11px] font-bold text-white">2</span>
+        </button>
+        <span class="grid h-10 w-10 place-items-center rounded-full bg-brand-soft text-sm font-bold text-brand" title="Sidra Alobeid" data-user-initials>SA</span>
+      </div>
+    </header>
+
+    <main id="main" class="flex-1 px-4 py-6 sm:px-6 md:py-8 lg:px-8">
+      <div class="mx-auto max-w-6xl">
+        <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-anim="page-head">
+          <div>
+            <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Create New Event</h1>
+            <p class="mt-1.5 text-txt-muted">Fill in the details — your event will be sent for admin approval.</p>
+          </div>
+          <div class="flex flex-wrap gap-2"></div>
+        </div>
+<form class="grid gap-6 xl:grid-cols-3" data-demo-submit="org-events.html" novalidate>
+          <div class="space-y-6 xl:col-span-2">
+            <section class="card min-w-0 p-5 sm:p-6 " data-anim="reveal"><div class="mb-4 flex items-center justify-between gap-3"><h2 class="text-lg font-bold">Event details</h2></div><div class="grid gap-5 sm:grid-cols-2">
+              <div class="sm:col-span-2"><div><label class="label" for="title">Event title</label><input class="input" id="title" name="title" placeholder="e.g. UI/UX Design Workshop" required></div></div>
+              <div><label class="label" for="category">Category</label><label class="block"><span class="sr-only">Category</span><select class="input" id="category" name="category" required><option value="">Select category</option><option value="workshop">Workshop</option><option value="seminar">Seminar</option><option value="course">Course</option><option value="conference">Conference</option><option value="competition">Competition</option></select></label></div>
+              <fieldset><legend class="label">Format</legend>
+                <div class="grid grid-cols-2 gap-1 rounded-xl border border-line-strong bg-ink-600 p-1">
+                  <label class="cursor-pointer"><input type="radio" name="format" value="onsite" class="peer sr-only" checked><span class="grid h-9 place-items-center rounded-lg text-sm font-semibold text-txt-muted peer-checked:bg-brand peer-checked:text-white">On-site</span></label>
+                  <label class="cursor-pointer"><input type="radio" name="format" value="online" class="peer sr-only"><span class="grid h-9 place-items-center rounded-lg text-sm font-semibold text-txt-muted peer-checked:bg-brand peer-checked:text-white">Online</span></label>
+                </div></fieldset>
+              <div class="sm:col-span-2"><div><label class="label" for="desc">Description</label><textarea class="input h-auto min-h-32 py-3" id="desc" name="description" rows="5" placeholder="What will attendees learn or do?" required></textarea></div></div>
+            </div></section>
+            <section class="card min-w-0 p-5 sm:p-6 " data-anim="reveal"><div class="mb-4 flex items-center justify-between gap-3"><h2 class="text-lg font-bold">Date, place & capacity</h2></div><div class="grid gap-5 sm:grid-cols-3">
+              <div><label class="label" for="date">Date</label><input class="input" type="date" id="date" name="date" required></div>
+              <div><label class="label" for="start">Start time</label><input class="input" type="time" id="start" name="start" value="10:00" required></div>
+              <div><label class="label" for="end">End time</label><input class="input" type="time" id="end" name="end" value="14:00" required></div>
+              <div class="sm:col-span-3"><div><label class="label" for="loc">Location or link</label><input class="input" id="loc" name="location" placeholder="Hall name, address, or meeting link" required></div></div>
+              <div><label class="label" for="cap">Capacity (seats)</label><input class="input" type="number" min="1" id="cap" name="capacity" placeholder="100" required></div>
+              <div><label class="label" for="maxt">Max tickets per booking</label><select class="input" id="maxt" name="max_tickets"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></div>
+              <div><label class="label" for="dl">Registration deadline</label><input class="input" type="date" id="dl" name="deadline" required></div>
+            </div></section>
+          </div>
+          <div class="space-y-6">
+            <section class="card min-w-0 p-5 sm:p-6 " data-anim="reveal"><div class="mb-4 flex items-center justify-between gap-3"><h2 class="text-lg font-bold">Banner image</h2></div><label for="banner" class="group relative grid aspect-video cursor-pointer place-items-center overflow-hidden rounded-xl border-2 border-dashed border-line-strong bg-ink-600 text-center transition hover:border-brand">
+                <img id="banner-preview" alt="Banner preview" class="absolute inset-0 hidden h-full w-full object-cover">
+                <span class="p-4" data-upload-hint><svg class="mx-auto h-8 w-8 text-txt-muted group-hover:text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg><span class="mt-2 block text-sm font-semibold">Upload event image</span><span class="mt-1 block text-xs text-txt-faint">PNG or JPG, up to 5 MB</span></span>
+              </label>
+              <input id="banner" name="banner" type="file" accept="image/png,image/jpeg" class="sr-only" data-preview="banner-preview"></section>
+            <section class="card min-w-0 p-5 sm:p-6 " data-anim="reveal"><div class="mb-4 flex items-center justify-between gap-3"><h2 class="text-lg font-bold">Before you submit</h2></div><ul class="space-y-3 text-sm text-txt-sub">
+                <li class="flex gap-2"><span class="text-brand"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>An admin reviews every event before it goes public.</li>
+                <li class="flex gap-2"><span class="text-brand"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>You'll get an email when it's approved or needs changes.</li>
+                <li class="flex gap-2"><span class="text-brand"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Each attendee gets a unique QR ticket automatically.</li></ul>
+              <div class="mt-6 grid gap-2">
+                <button type="submit" class="btn-primary h-12">Submit for approval</button>
+                <button type="button" class="btn-ghost" data-toast-msg="Draft saved.">Save as draft</button>
+              </div></section>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+  <div id="toasts" class="pointer-events-none fixed bottom-4 right-4 z-[70] flex w-[min(92vw,360px)] flex-col gap-2" aria-live="polite"></div>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/pages.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/moments.js"></script>
+</body>
+</html>
